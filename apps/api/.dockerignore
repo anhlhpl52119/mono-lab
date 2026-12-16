@@ -1,0 +1,14 @@
+.git
+node_modules
+**/node_modules
+dist
+coverage
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.pem
+**/*.crt
+**/*.key
+cert/*
+!cert/Zscaler_RootCA.pem

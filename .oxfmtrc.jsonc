@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "useTabs": false,
+  "tabWidth": 2,
+  "endOfLine": "lf",
+  "printWidth": 100,
+  "singleQuote": true,
+  "semi": true,
+  "sortImports": true,
+  "sortPackageJson": true,
+  "sortTailwindcss": {
+    "stylesheet": "./apps/web/src/style.css",
+    "functions": ["cn", "clsx", "cva"],
+    "attributes": [
+      "trigger-class",
+      ":trigger-class",
+      "v-bind:trigger-class",
+      "content-class",
+      ":content-class",
+      "v-bind:content-class",
+    ],
+    "preserveDuplicates": true,
+  },
+  "ignorePatterns": [
+    ".agents/",
+    "**/dist/",
+    "**/dist-ssr/",
+    "**/build/",
+    "**/coverage/",
+    "**/bun.lock",
+    // Leave deployment configuration outside the source-formatting baseline.
+    "apps/api/compose.yml",
+    "apps/api/src/database/db.d.ts",
+    "apps/web/src/lib/api/schema.d.ts",
+  ],
+}

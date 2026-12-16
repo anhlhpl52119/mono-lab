@@ -1,0 +1,70 @@
+# Requires auth routes to be mounted in src/routes.ts at /v1/auth.
+# Use http:// if the local server is running without TLS.
+@baseUrl = https://localhost:3000
+@authUrl = {{baseUrl}}/v1/auth
+@email = rest-smoke@example.com
+@password = RestSmoke-Test123!
+@newPassword = RestSmoke-Reset456!
+@accessToken = {{login.response.body.$.data.token}}
+
+### Register a local test account (skip if it already exists)
+POST {{authUrl}}/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### Login (run before requests using accessToken)
+# @name login
+POST {{authUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### Get the current user
+GET {{authUrl}}/me
+Authorization: Bearer {{accessToken}}
+
+### Refresh the session (REST Client reuses the cookie from login)
+POST {{authUrl}}/refresh
+
+### Request an OTP (use a test address you can receive mail at)
+POST {{authUrl}}/otp-code
+Content-Type: application/json
+
+{
+  "email": "{{email}}"
+}
+
+### Verify the email with an OTP
+# @prompt otp Enter the OTP from the test inbox.
+POST {{authUrl}}/verify-email
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "code": "{{otp}}"
+}
+
+### Reset the password (request a fresh OTP; update password above before logging in again)
+# @prompt otp Enter a fresh OTP from the test inbox.
+POST {{authUrl}}/reset-password
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{newPassword}}",
+  "code": "{{otp}}"
+}
+
+### Log out this session (REST Client sends the current refresh cookie)
+POST {{authUrl}}/logout
+
+### Log out all sessions for the current user
+POST {{authUrl}}/logout-all
+Authorization: Bearer {{accessToken}}

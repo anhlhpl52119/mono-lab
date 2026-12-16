@@ -1,0 +1,37 @@
+# Requires queue routes to be mounted in src/routes.ts at /v1/queue.
+# Use http:// if the local server is running without TLS.
+@baseUrl = https://localhost:3000
+@queueUrl = {{baseUrl}}/v1/queue
+@queueName = cache-prune
+# Replace the example UUID with an existing job ID in this queue.
+@jobId = 00000000-0000-4000-8000-000000000000
+
+### List queues (QUEUE_READ)
+# @prompt accessToken Paste an access token with QUEUE_READ.
+GET {{queueUrl}}/
+Authorization: Bearer {{accessToken}}
+
+### Get queue details (QUEUE_READ)
+# @prompt accessToken Paste an access token with QUEUE_READ.
+GET {{queueUrl}}/{{queueName}}
+Authorization: Bearer {{accessToken}}
+
+### Get job details (QUEUE_READ)
+# @prompt accessToken Paste an access token with QUEUE_READ.
+GET {{queueUrl}}/{{queueName}}/jobs/{{jobId}}
+Authorization: Bearer {{accessToken}}
+
+### Cancel a test job (QUEUE_WRITE)
+# @prompt accessToken Paste an access token with QUEUE_WRITE.
+POST {{queueUrl}}/{{queueName}}/jobs/{{jobId}}/cancel
+Authorization: Bearer {{accessToken}}
+
+### Resume a cancelled test job (QUEUE_WRITE)
+# @prompt accessToken Paste an access token with QUEUE_WRITE.
+POST {{queueUrl}}/{{queueName}}/jobs/{{jobId}}/resume
+Authorization: Bearer {{accessToken}}
+
+### Purge all waiting jobs in this queue (QUEUE_WRITE; local testing only)
+# @prompt accessToken Paste an access token with QUEUE_WRITE.
+DELETE {{queueUrl}}/{{queueName}}/jobs
+Authorization: Bearer {{accessToken}}

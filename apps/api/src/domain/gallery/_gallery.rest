@@ -1,0 +1,57 @@
+# Requires gallery routes to be mounted in src/routes.ts at /v1/gallery.
+# Use http:// if the local server is running without TLS.
+@baseUrl = https://localhost:3000
+@galleryUrl = {{baseUrl}}/v1/gallery
+@objectKey = rest-smoke/small.svg
+@presignedKey = rest-smoke/presigned.svg
+@boundary = RestClientGalleryBoundary
+
+### List gallery objects (public)
+GET {{galleryUrl}}/
+
+### Upload a small SVG (GALLERY_WRITE; inline file, no fixture needed)
+# @prompt accessToken Paste an access token with GALLERY_WRITE.
+PUT {{galleryUrl}}/upload?Key={{objectKey}}
+Authorization: Bearer {{accessToken}}
+Content-Type: multipart/form-data; boundary={{boundary}}
+
+--{{boundary}}
+Content-Disposition: form-data; name="file"; filename="small.svg"
+Content-Type: image/svg+xml
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1"/></svg>
+--{{boundary}}--
+
+### Get a presigned POST policy (GALLERY_WRITE; does not upload the file)
+# @prompt accessToken Paste an access token with GALLERY_WRITE.
+POST {{galleryUrl}}/upload-url
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "key": "{{presignedKey}}",
+  "contentType": "image/svg+xml"
+}
+
+### Flush the gallery listing cache (GALLERY_WRITE)
+# @prompt accessToken Paste an access token with GALLERY_WRITE.
+POST {{galleryUrl}}/flush
+Authorization: Bearer {{accessToken}}
+
+### Delete one test object (GALLERY_WRITE)
+# @prompt accessToken Paste an access token with GALLERY_WRITE.
+DELETE {{galleryUrl}}/?Key={{objectKey}}
+Authorization: Bearer {{accessToken}}
+
+### Delete selected test objects (GALLERY_WRITE)
+# @prompt accessToken Paste an access token with GALLERY_WRITE.
+DELETE {{galleryUrl}}/selected
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "Objects": [
+    { "Key": "{{objectKey}}" },
+    { "Key": "{{presignedKey}}" }
+  ]
+}

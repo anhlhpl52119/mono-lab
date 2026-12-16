@@ -1,0 +1,27 @@
+# Use http:// if the local server is running without TLS.
+@baseUrl = https://localhost:3000
+@cacheKey = gallery:list
+
+### Health check
+# @name health
+GET {{baseUrl}}/
+
+### List active OTP cache keys (SYSTEM_ADMIN)
+# @prompt accessToken Paste the admin access token from login (data.token).
+POST {{baseUrl}}/otp
+Authorization: Bearer {{accessToken}}
+
+### Look up a cache key (SYSTEM_ADMIN)
+# @prompt accessToken Paste the admin access token from login (data.token).
+POST {{baseUrl}}/cache
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "key": "{{cacheKey}}"
+}
+
+### Flush all cache entries (SYSTEM_ADMIN; local testing only)
+# @prompt accessToken Paste the admin access token from login (data.token).
+POST {{baseUrl}}/flush
+Authorization: Bearer {{accessToken}}

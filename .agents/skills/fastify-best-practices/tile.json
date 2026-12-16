@@ -1,0 +1,11 @@
+{
+  "name": "mcollina/fastify-best-practices",
+  "version": "0.1.0",
+  "private": false,
+  "summary": "Guides development of Fastify backend servers and REST APIs on Bun 1.4 using TypeScript or JavaScript. Covers routes, plugins, validation, serialization, hooks, Pino logging, authentication, CORS, databases, WebSockets, testing, and production deployment. Trigger terms: Fastify, Bun, REST API, API routes, backend, server.ts, app.ts.",
+  "skills": {
+    "fastify-best-practices": {
+      "path": "SKILL.md"
+    }
+  }
+}

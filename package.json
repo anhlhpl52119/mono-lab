@@ -1,0 +1,36 @@
+{
+  "name": "mono-lab",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "type-check": "turbo run type-check",
+    "check-types": "bun run type-check"
+  },
+  "devDependencies": {
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "~10.13.0",
+    "oxfmt": "0.83.0",
+    "turbo": "^2.11.14",
+    "typescript": "~6.0.0",
+    "vue-eslint-parser": "^10.5.1"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": "1.4.4"
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
