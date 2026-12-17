@@ -26,6 +26,7 @@ export function expandPermissions(granted: Iterable<Permission>): Set<Permission
     if (expanded.has(slug)) {
       continue;
     }
+
     expanded.add(slug);
 
     const implied = IMPLIED[slug];

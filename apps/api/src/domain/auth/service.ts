@@ -73,6 +73,7 @@ class AuthService {
       if (this.app.db.isPgError(error, this.app.db.pgerr.unique)) {
         throw this.app.httpErrors.conflict('Email is already registered');
       }
+
       throw error;
     }
 

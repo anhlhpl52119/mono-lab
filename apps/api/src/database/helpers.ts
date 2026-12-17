@@ -96,9 +96,11 @@ export const filter = {
     if (from) {
       next = next.where(sql.ref(column), '>=', from) as typeof next;
     }
+
     if (to) {
       next = next.where(sql.ref(column), '<=', to) as typeof next;
     }
+
     return next;
   },
 

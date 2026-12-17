@@ -73,6 +73,7 @@ export async function seedAcl(db: Kysely<DB>): Promise<void> {
         if (!permissionId) {
           throw new Error(`Preset "${preset.slug}" grants unknown permission "${slug}"`);
         }
+
         return { role_id: role.id, permission_id: permissionId };
       });
 

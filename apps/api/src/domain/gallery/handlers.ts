@@ -66,6 +66,7 @@ class GalleryHandler {
     if (!data || !buffer) {
       throw this.fastify.httpErrors.badRequest('File upload is required');
     }
+
     if (!ALLOWED_MIMES.includes(data.mimetype)) {
       throw this.fastify.httpErrors.notAcceptable(`Type: ${data.mimetype} not allowed!`);
     }

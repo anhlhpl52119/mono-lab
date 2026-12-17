@@ -168,6 +168,7 @@ const configureServer = async <Server extends RawServerBase>(instance: FastifyIn
     } else {
       app.log.info(`${signal} received, shutting down server`);
     }
+
     await app.close();
   });
 
@@ -195,6 +196,7 @@ const startServer = async () => {
       app.log.info(`Mailpit:\t http://localhost:8025`);
       app.log.info(`Minio bucket web UI:\t http://localhost:9001`);
     }
+
     process.send?.('ready');
   } catch (error) {
     console.error('Failed to start server:', error);

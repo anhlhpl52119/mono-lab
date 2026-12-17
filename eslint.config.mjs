@@ -1,8 +1,7 @@
+import stylistic from '@stylistic/eslint-plugin';
 import { vueTsConfigs, withVueTs } from '@vue/eslint-config-typescript';
 import pluginVue from 'eslint-plugin-vue';
 import { globalIgnores } from 'eslint/config';
-
-import blankLineAfterEarlyReturn from './tooling/eslint/blank-line-after-early-return.mjs';
 
 export default withVueTs(
   { rootDir: import.meta.dirname },
@@ -31,13 +30,16 @@ export default withVueTs(
     name: 'mono-lab/api-typed-lint',
     files: ['apps/api/**/*.{ts,mts,cts,tsx}'],
     plugins: {
-      'mono-lab': { rules: { 'blank-line-after-early-return': blankLineAfterEarlyReturn } },
+      '@stylistic': stylistic,
     },
     languageOptions: {
       parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
     },
     rules: {
-      'mono-lab/blank-line-after-early-return': 'error',
+      '@stylistic/padding-line-between-statements': [
+        'error',
+        { blankLine: 'always', prev: 'if', next: '*' },
+      ],
       '@typescript-eslint/no-floating-promises': [
         'error',
         {

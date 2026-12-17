@@ -139,6 +139,7 @@ const requireInProd = (name: keyof typeof env, fallback: string): string => {
   if (isProdEnvironment) {
     throw new Error(`Missing required environment variable in production: ${String(name)}`);
   }
+
   return fallback;
 };
 
@@ -436,6 +437,7 @@ const config: AppConfig = {
             return `${name}${i}`;
           }
         }
+
         return `AutoSchema${i}`;
       },
     },
