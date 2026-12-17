@@ -36,7 +36,7 @@ class AuthRepository {
       .innerJoin('roles', 'roles.id', 'auth_users.role_id')
       .select(USER_COLUMNS)
       .where('auth_users.id', '=', id)
-      .executeTakeFirst() as Promise<AuthUserRecord | undefined>;
+      .executeTakeFirst();
   }
 
   public async getUserByEmail(email: string): Promise<AuthUserRecord | undefined> {
@@ -45,7 +45,7 @@ class AuthRepository {
       .innerJoin('roles', 'roles.id', 'auth_users.role_id')
       .select(USER_COLUMNS)
       .where('auth_users.email', '=', email)
-      .executeTakeFirst() as Promise<AuthUserRecord | undefined>;
+      .executeTakeFirst();
   }
 
   /** Granted (unexpanded) permission slugs for a role. */
