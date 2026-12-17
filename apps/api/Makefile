@@ -46,7 +46,6 @@ init:
 	$(MAKE) tls
 	$(MAKE) jwt
 	bun install --frozen-lockfile
-	bunx lefthook install
 	docker compose down --remove-orphans
 	COMPOSE_BAKE=true docker compose build --no-cache
 	docker compose up -d --build -V

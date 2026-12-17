@@ -2,7 +2,13 @@
 
 ## Code quality
 
-From the repository root after `bun install --frozen-lockfile`:
+Run `bun install --frozen-lockfile` from the repository root to install dependencies and Git hooks.
+Lefthook checks staged file paths with ESLint and Oxfmt before each commit, without modifying files.
+These tools read the working-tree contents, so stage all changes to a file before committing it.
+If hooks need to be reinstalled, run `bun run prepare` from the repository root. Git hooks are local
+and can be bypassed; run the full checks in CI as well.
+
+From the repository root:
 
 - `bun run lint`: check both apps with ESLint without writing files.
 - `bun run lint:fix`: apply ESLint autofixes.
